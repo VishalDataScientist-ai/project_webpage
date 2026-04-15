@@ -1,0 +1,90 @@
+.heroContainer {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.content {
+  flex: 1;
+  max-width: 600px;
+  z-index: 10;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid var(--accent-blue);
+  border-radius: 20px;
+  color: var(--accent-blue);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.title {
+  font-size: 4.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  background: linear-gradient(to right, #FFFFFF, #B0B0B0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  line-height: 1.3;
+}
+
+.description {
+  font-size: 1.1rem;
+  color: #A0A0A0;
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+  max-width: 90%;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.canvasContainer {
+  flex: 1;
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  z-index: 5;
+}
+
+@media (max-width: 968px) {
+  .heroContainer {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+  .content {
+    margin-top: 5rem;
+  }
+  .title {
+    font-size: 3rem;
+  }
+  .subtitle {
+    font-size: 1.4rem;
+  }
+  .description {
+    margin: 0 auto 2.5rem;
+  }
+}

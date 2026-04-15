@@ -1,0 +1,328 @@
+.demoContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  background: radial-gradient(circle at center, rgba(0, 240, 255, 0.05) 0%, transparent 70%);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.sectionTitle {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #FFF, #00F0FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sectionSubtitle {
+  color: var(--text-muted);
+  font-size: 1.2rem;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 800px;
+  margin-bottom: 3rem;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex: 1;
+}
+
+.step:last-child {
+  flex: 0;
+}
+
+.stepCircle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.activeStep .stepCircle {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: black;
+  box-shadow: 0 0 15px var(--accent-blue-glow);
+}
+
+.currentStep .stepCircle {
+  border-color: var(--accent-green);
+  box-shadow: 0 0 20px var(--accent-green-glow);
+}
+
+.stepLabel {
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: all 0.3s ease;
+}
+
+.activeStep .stepLabel {
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.stepConnector {
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 10px;
+}
+
+.activeStep .stepConnector {
+  background: linear-gradient(90deg, var(--accent-blue), rgba(255,255,255,0.1));
+}
+
+.mainDashboard {
+  width: 100%;
+  max-width: 900px;
+  height: 500px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.viewState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  padding: 2rem;
+}
+
+.viewState h3 {
+  font-size: 2rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.viewState p {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+/* Step 2 specific */
+.scanningContainer {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--accent-blue);
+  border-radius: 20px;
+}
+
+.scanLineAnim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent-blue);
+  box-shadow: 0 0 10px var(--accent-blue);
+  animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+  0% { top: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.dataGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 600px;
+  margin-top: 2rem;
+}
+
+.dataBox {
+  background: rgba(0,0,0,0.4);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dataBox span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.valBlue { color: var(--accent-blue); font-weight: bold; }
+.valGreen { color: var(--accent-green); font-weight: bold; }
+.valRed { color: #FF0055; font-weight: bold; }
+
+/* Step 3 */
+.pulseAnim {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(157, 0, 255, 0.4)); }
+  50% { transform: scale(1.1); filter: drop-shadow(0 0 20px rgba(157, 0, 255, 0.8)); }
+  100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(157, 0, 255, 0.4)); }
+}
+
+.labelSub {
+  font-size: 0.9rem;
+  color: var(--accent-purple);
+  background: rgba(157, 0, 255, 0.1);
+  padding: 0.3rem 1rem;
+  border-radius: 20px;
+  margin-bottom: 2rem !important;
+}
+
+.mlFlow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.mlNode {
+  padding: 0.8rem 1.5rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+}
+
+.mlNodeActive {
+  padding: 0.8rem 1.5rem;
+  background: rgba(157, 0, 255, 0.1);
+  border: 1px solid var(--accent-purple);
+  border-radius: 8px;
+  color: white;
+  box-shadow: 0 0 15px rgba(157, 0, 255, 0.3);
+}
+
+.predictionResult {
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  background: rgba(0, 240, 255, 0.05);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+/* Step 4 */
+.routingMechanism {
+  width: 100%;
+  height: 200px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.wasteItem {
+  position: absolute;
+  top: 0;
+  padding: 1rem 2rem;
+  background: #2A2A35;
+  border-radius: 8px;
+  font-weight: bold;
+  border: 1px solid #444;
+}
+
+.binsRow {
+  display: flex;
+  gap: 2rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.bin {
+  width: 120px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.05);
+  border: 2px solid rgba(255,255,255,0.1);
+  border-radius: 8px 8px 0 0;
+  font-weight: bold;
+  color: var(--text-muted);
+}
+
+.targetBin {
+  border-color: var(--accent-blue);
+  background: rgba(0, 240, 255, 0.05);
+  color: white;
+  box-shadow: 0 -5px 15px var(--accent-blue-glow);
+}
+
+/* Step 5 */
+.blockchainBlock {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--accent-blue);
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: left;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.blockchainBlock::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--accent-blue);
+}
+
+.blockHash {
+  font-family: 'Courier New', Courier, monospace;
+  color: var(--accent-blue);
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.blockData {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}

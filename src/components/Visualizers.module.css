@@ -1,0 +1,149 @@
+.visContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+  padding: 4rem 10%;
+}
+
+.textContent {
+  flex: 1;
+  max-width: 500px;
+}
+
+.textContent h2 {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #FFF, #00FF66);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.textContent p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.textContent.reverse h2 {
+  background: linear-gradient(135deg, #FFF, #9D00FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.canvasWrapperBox {
+  flex: 1;
+  width: 100%;
+  height: 400px;
+  background: rgba(10, 10, 12, 0.4);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+.dataCanvas {
+  width: 100%;
+  height: 100%;
+}
+
+.legend {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #DDD;
+  font-size: 0.9rem;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Blockchain specifics */
+.chainWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  gap: 1rem;
+  padding: 2rem;
+  overflow-x: auto;
+}
+
+.blockNode {
+  background: rgba(20, 20, 25, 0.8);
+  border: 1px solid var(--accent-purple);
+  padding: 1rem;
+  border-radius: 8px;
+  min-width: 200px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(157, 0, 255, 0.2);
+}
+
+.blockNode:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(157, 0, 255, 0.6);
+  background: rgba(157, 0, 255, 0.1);
+}
+
+.blockNode.active {
+  border-color: #00F0FF;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
+}
+
+.chainLink {
+  height: 4px;
+  width: 30px;
+  background: rgba(255, 255, 255, 0.2);
+  position: relative;
+}
+
+.chainLink::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent-purple), transparent);
+  animation: dataFlow 2s linear infinite;
+}
+
+@keyframes dataFlow {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.blockHeader {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.8rem;
+  color: var(--accent-purple);
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 0.5rem;
+}
+
+.blockBody {
+  font-size: 0.85rem;
+  color: #CCC;
+  line-height: 1.4;
+}
+
+@media (max-width: 968px) {
+  .visContainer {
+    flex-direction: column;
+    padding: 4rem 2rem;
+  }
+}
